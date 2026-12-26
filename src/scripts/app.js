@@ -261,10 +261,12 @@ function storeClickIfAllowed() {
 /* ------------------------------------------------------------------ formlar */
 const normPhone = (raw) => {
   const s = String(raw || '').trim();
+  if (!/^\+?[\d\s().-]+$/.test(s)) return null;
   const digits = s.replace(/\D/g, '');
-  if (/^\+/.test(s) && !/^\+90/.test(s)) return digits.length >= 8 && digits.length <= 15 ? '+' + digits : null;
+  if (s.startsWith('+') && !digits.startsWith('90')) return /^[1-9]\d{7,14}$/.test(digits) ? '+' + digits : null;
   let d = digits;
-  if (d.startsWith('90') && d.length === 12) d = d.slice(2);
+  if (d.startsWith('0090') && d.length === 14) d = d.slice(4);
+  else if (d.startsWith('90') && d.length === 12) d = d.slice(2);
   if (d.startsWith('0') && d.length === 11) d = d.slice(1);
   return /^[2-5]\d{9}$/.test(d) ? '+90' + d : null;
 };
